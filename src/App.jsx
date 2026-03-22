@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { URL } from "./constants";
+import Answers from "./components/Answers";
 
 function App(){
   const[question , setQuestion] = useState("");
@@ -24,8 +25,11 @@ function App(){
     })
 
     response = await response.json();
-    //console.log(response.candidates[0].content.parts[0].text);
-    setResult(response.candidates[0].content.parts[0].text);
+    let dataString = response.candidates[0].content.parts[0].text;
+    dataString = dataString.split("* ")
+    dataString = dataString.map((item)=>item.trim())
+    console.log(dataString);
+    setResult(dataString);
   }
   return(
     <div className="grid grid-cols-5 h-screen text-center">
@@ -34,7 +38,13 @@ function App(){
       </div>
       <div className="col-span-4">
         <div className="container h-110">
-          <div className="text-white">{result}
+          <div className="text-white">
+            {/* {result}{ */}{
+              result && result.map((item , index)=>{
+                 <Answers ans = {item} key={index}/>
+              })
+            }
+           
           </div>
         </div>
         <div className="bg-zinc-800 w-1/2 text-white m-auto border-none rounded-4xl">
